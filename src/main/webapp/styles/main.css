@@ -1,30 +1,140 @@
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11pt;
-    margin-left: 2em;
-    margin-right: 2em;
+    font: 18px Arial, Helvetica, sans-serif;
+    color: #3d2c2e;
+    background: #fff5f2;
+    margin: 0;
+    padding: 30px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+body > *, footer {
+    width: 100%;
+    max-width: 1000px;
 }
 
 h1 {
-    color: teal;
+    color: #e05a47;
+    text-align: center;
+    font-size: 32px;
+    margin: 18px 0;
+}
+
+p {
+    text-align: center;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+form, table {
+    width: 67%;
+    max-width: 850px;
+    margin: 20px auto;
+    background: white;
+}
+
+form {
+    padding: 35px 45px;
+    border: 1px solid #ffd8d0;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(224, 90, 71, 0.12);
 }
 
 label {
-    float: left;
-    width: 6em;
-    margin-bottom: 0.5em;
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #b84335;
 }
 
-input[type="text"], input[type="email"] {
-    width: 15em;
-    margin-left: 0.5em;
-    margin-bottom: 0.5em;
+input[type="text"],
+input[type="email"] {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 22px;
+    font-size: 18px;
+    border: 1px solid #f5b7ad;
+    border-radius: 7px;
+    background: #fffaf9;
 }
 
-br {
-    clear: both;
+input:focus {
+    outline: none;
+    border-color: #e05a47;
+    box-shadow: 0 0 0 3px rgba(224, 90, 71, 0.18);
 }
 
-#submit {
-    margin-left: 0.5em;
+input[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    color: white;
+    background: #e05a47;
+    font-size: 19px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background: #c94634;
+}
+
+table {
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    width: 50%;
+    padding: 15px 20px;
+    border: 1px solid #ffd8d0;
+    font-size: 18px;
+    text-align: left;
+}
+
+th {
+    color: #b84335;
+    background: #ffe3dd;
+}
+
+footer {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 15px;
+    color: #9b625b;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    form, table {
+        width: 100%;
+        padding: 20px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 15px;
+    }
 }

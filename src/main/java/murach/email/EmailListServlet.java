@@ -1,8 +1,11 @@
+
 package murach.email;
 
 import java.io.*;
 import javax.servlet.*;
 import javax.servlet.http.*;
+import java.util.Calendar;
+import java.util.ArrayList;
 import murach.business.User;
 
 public class EmailListServlet extends HttpServlet {
@@ -10,15 +13,22 @@ public class EmailListServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
-        String url = "/index.html";
+
+        request.setCharacterEncoding("UTF-8");
+
+        String url = "/index.jsp";
         String action = request.getParameter("action");
+
+        System.out.println("EmailListServlet action: " + action);
+        log("EmailListServlet action: " + action);
+
         if (action == null) {
             action = "join";
         }
 
         if (action.equals("join")) {
-            url = "/index.html";
+            url = "/index.jsp";
+
         } else if (action.equals("add")) {
             String firstName = request.getParameter("firstName");
             String lastName = request.getParameter("lastName");
@@ -26,11 +36,45 @@ public class EmailListServlet extends HttpServlet {
 
             User user = new User(firstName, lastName, email);
 
+            String message;
+
+            if (firstName == null || lastName == null || email == null ||
+                firstName.trim().isEmpty() ||
+                lastName.trim().isEmpty() ||
+                email.trim().isEmpty()) {
+
+                message = "Please fill out all three text boxes.";
+                url = "/index.jsp";
+
+            } else {
+                message = "";
+                url = "/thanks.jsp";
+            }
+
             request.setAttribute("user", user);
-            url = "/thanks.jsp";
+            request.setAttribute("message", message);
+            if (message.isEmpty()) {
+                HttpSession session = request.getSession();
+                @SuppressWarnings("unchecked")
+                ArrayList<User> users =
+                        (ArrayList<User>) session.getAttribute("users");
+
+                if (users == null) {
+                    users = new ArrayList<>();
+                }
+
+                users.add(user);
+                session.setAttribute("users", users);
+            }
         }
 
-        getServletContext().getRequestDispatcher(url).forward(request, response);
+        Calendar calendar = Calendar.getInstance();
+
+        request.setAttribute("currentDate", calendar.getTime());
+
+        getServletContext()
+                .getRequestDispatcher(url)
+                .forward(request, response);
     }
 
     @Override
